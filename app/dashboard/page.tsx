@@ -11,6 +11,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 export default function DashboardPage() {
   const [events, setEvents] = useState<AppEvent[]>([]);
+  const [chartDays, setChartDays] = useState<7 | 30 | 365>(7);
 
   useEffect(() => {
     setEvents(getEvents());
@@ -57,10 +58,27 @@ export default function DashboardPage() {
           <EventsByTypeChart events={events} />
         </section>
         <section className="p-6 rounded-lg border border-slate-200 bg-white">
-          <h2 className="text-sm font-semibold uppercase text-slate-500 mb-4">
-            Events per day (last 14)
-          </h2>
-          <EventsOverTimeChart events={events} />
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-semibold uppercase text-slate-500">
+              Events per day
+            </h2>
+            <div className="flex gap-2">
+              {([7, 30, 365] as const).map((days) => (
+                <button
+                  key={days}
+                  onClick={() => setChartDays(days)}
+                  className={`px-3 py-1 text-sm font-medium rounded transition-colors ${
+                    chartDays === days
+                      ? "bg-blue-600 text-white"
+                      : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300"
+                  }`}
+                >
+                  {days === 7 ? "7d" : days === 30 ? "30d" : "1y"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <EventsOverTimeChart events={events} days={chartDays} />
         </section>
       </div>
 

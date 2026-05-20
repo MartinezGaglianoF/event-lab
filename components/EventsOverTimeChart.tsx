@@ -22,7 +22,7 @@ function dateKey(timestamp: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export function EventsOverTimeChart({ events, days = 14 }: Props) {
+export function EventsOverTimeChart({ events, days = 7 }: Props) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
